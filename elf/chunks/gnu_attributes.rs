@@ -19,7 +19,10 @@ pub struct GnuAttributesSection<E: Target> {
 
 pub fn supported<E: Target>() -> bool {
     E::IS_PPC64
-        || matches!(E::FAMILY, Family::Ppc32 | Family::S390x | Family::Sparc64 | Family::M68k)
+        || matches!(
+            E::FAMILY,
+            Family::Ppc32 | Family::S390x | Family::Sparc64 | Family::M68k | Family::Mips
+        )
 }
 
 fn parse<E: Target>(

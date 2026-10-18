@@ -27,6 +27,11 @@ pub fn entry_size<E: Target>() -> u64 {
 }
 
 pub fn update_shdr<E: Target>(ctx: &mut Context<E>) {
+    // The MIPS GOT is .got; .got.plt exists only for the PLT.
+    if E::FAMILY == Family::Mips && ctx.plt.symbols.is_empty() {
+        ctx.gotplt.shdr.sh_size.set(0);
+        return;
+    }
     let size = header_size::<E>() + ctx.plt.symbols.len() as u64 * entry_size::<E>();
     ctx.gotplt.shdr.sh_size.set(size);
 }

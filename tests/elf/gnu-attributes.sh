@@ -2,7 +2,7 @@
 . $(dirname $0)/common.inc
 
 case $MACHINE in
-  ppc* | m68k | sparc64) tag=4 ;;
+  ppc* | m68k | sparc64 | mips*) tag=4 ;;
   s390x) tag=8 ;;
   *) skip ;;
 esac
@@ -23,7 +23,7 @@ done
 if [ "$MACHINE" = sparc64 ]; then
   ./mold -r -o $t/out $t/1.o $t/2.o
   readelf -A $t/out | grep -F 'mul32|div32'
-else
+elif [[ $MACHINE != mips* ]]; then
   not ./mold -r -o $t/out $t/1.o $t/2.o 2> $t/log
   grep -E 'incompatible .* ABI' $t/log
 fi
